@@ -14,6 +14,9 @@ Live-coding steps for the Friday IT-dept talk. Each script is standalone -- run 
 | 7 | `steps/s07_magic_function.py` | The model only ever sees the tool's DESCRIPTION, never its code |
 | 8 | `steps/s08_bash.py` | One tool: `bash` -- the agent can now touch the real system |
 | 9 | `steps/s09_todowrite.py` | `bash` + `todowrite` -- this is `mini-claw-code` |
+| 10 | `steps/s10_final.py` | Final agent: logging, system prompt file, thinking enabled (4k) |
+
+`main.py` is a copy of `steps/s10_final.py` for convenience (`uv run python main.py`).
 
 Reference implementation: `../mini-claw-code` (demoed separately, not part of this numbered progression).
 
@@ -22,6 +25,8 @@ Reference implementation: `../mini-claw-code` (demoed separately, not part of th
 ```bash
 cd dyi-coding-agent && uv sync
 uv run python steps/s01_most_simple_LLM.py
+# final agent (same as steps/s10_final.py):
+uv run python main.py
 ```
 
 `.env` already has `DEEPSEEK_API_KEY` copied from `mini-claw-code` (gitignored).

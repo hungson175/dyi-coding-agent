@@ -23,7 +23,11 @@ def todowrite(todos: list[dict]) -> str:
 	return "Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress."
 
 tools = [bash, todowrite]
-llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": {"type": "disabled"}}).bind_tools(tools)
+# MODEL = "deepseek-v4-flash"
+MODEL = "deepseek-v4-pro"
+THINKING = {"type": "disabled"}
+# THINKING = {"type": "enabled"}
+llm = ChatOpenAI(model=MODEL, base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": THINKING}).bind_tools(tools)
 tools_by_name = {t.name: t for t in tools}
 
 messages = [SystemMessage(content="You are a helpful assistant with access to bash and todowrite tools. For any multi-step task, plan it with todowrite first, then execute step by step with bash, marking each todo done as you go.")]

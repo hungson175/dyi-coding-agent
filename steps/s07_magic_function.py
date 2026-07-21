@@ -13,7 +13,11 @@ def magic(n: int) -> int:
 	return (n * 7 + 3) % 100
 
 tools = [magic]
-llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": {"type": "disabled"}}).bind_tools(tools)
+# MODEL = "deepseek-v4-flash"
+MODEL = "deepseek-v4-pro"
+THINKING = {"type": "disabled"}
+# THINKING = {"type": "enabled"}
+llm = ChatOpenAI(model=MODEL, base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": THINKING}).bind_tools(tools)
 tools_by_name = {t.name: t for t in tools}
 
 messages = [SystemMessage(content="You are a helpful assistant.")]

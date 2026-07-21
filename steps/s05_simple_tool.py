@@ -20,7 +20,11 @@ def compute(a: int, b: int, operator: str) -> str:
 		return str(a / b)
 	return f"Unknown operator: {operator}"
 
-llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": {"type": "disabled"}}).bind_tools([compute])
+# MODEL = "deepseek-v4-flash"
+MODEL = "deepseek-v4-pro"
+THINKING = {"type": "disabled"}
+# THINKING = {"type": "enabled"}
+llm = ChatOpenAI(model=MODEL, base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": THINKING}).bind_tools([compute])
 
 messages = [SystemMessage(content="You are a helpful assistant with access to a compute tool.")]
 
