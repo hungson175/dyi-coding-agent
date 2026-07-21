@@ -11,7 +11,7 @@ load_dotenv(override=True)
 @tool
 def bash(command: str) -> str:
 	"""Execute a bash command and return the output. Use this tool to run shell commands, inspect files, install packages, run tests, and interact with the system."""
-	result = subprocess.run(command, shell=True, capture_output=True, text=True)
+	result = subprocess.run(command, shell=True, capture_output=True, text=True, stdin=subprocess.DEVNULL)
 	output = result.stdout
 	if result.stderr:
 		output += "\nSTDERR:\n" + result.stderr
@@ -23,7 +23,7 @@ def todowrite(todos: list[dict]) -> str:
 	return "Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress."
 
 tools = [bash, todowrite]
-llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY")).bind_tools(tools)
+llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": {"type": "disabled"}}).bind_tools(tools)
 tools_by_name = {t.name: t for t in tools}
 
 messages = [SystemMessage(content="You are a helpful assistant with access to bash and todowrite tools. For any multi-step task, plan it with todowrite first, then execute step by step with bash, marking each todo done as you go.")]

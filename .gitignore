@@ -5,3 +5,7 @@ dist/
 *.egg-info
 .venv
 .env
+sample_code/
+expense-tracker/
+experiments/
+samples/

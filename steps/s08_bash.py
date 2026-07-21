@@ -11,14 +11,14 @@ load_dotenv(override=True)
 @tool
 def bash(command: str) -> str:
 	"""Execute a bash command and return the output. Use this tool to run shell commands, inspect files, install packages, run tests, and interact with the system."""
-	result = subprocess.run(command, shell=True, capture_output=True, text=True)
+	result = subprocess.run(command, shell=True, capture_output=True, text=True, stdin=subprocess.DEVNULL)
 	output = result.stdout
 	if result.stderr:
 		output += "\nSTDERR:\n" + result.stderr
 	return output or "(no output)"
 
 tools = [bash]
-llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY")).bind_tools(tools)
+llm = ChatOpenAI(model="deepseek-v4-flash", base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": {"type": "disabled"}}).bind_tools(tools)
 tools_by_name = {t.name: t for t in tools}
 
 messages = [SystemMessage(content="You are a helpful assistant with access to a bash tool. Use it to answer questions about the system, files, and to run commands.")]

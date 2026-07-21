@@ -1,0 +1,14 @@
+{
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+	"editor.detectIndentation": false,
+	"editor.renderWhitespace": "boundary",
+	"[python]": {
+		"editor.insertSpaces": false,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false,
+		"editor.defaultFormatter": null
+	},
+	"files.insertFinalNewline": true,
+	"files.trimTrailingWhitespace": true
+}
