@@ -92,8 +92,8 @@ tools_by_name = {t.name: t for t in tools}
 
 MODEL = "deepseek-v4-flash"
 # MODEL = "deepseek-v4-pro"
-# THINKING = {"type": "disabled"}
-THINKING = {"type": "enabled"}
+THINKING = {"type": "disabled"}
+# THINKING = {"type": "enabled"}
 MAX_TOKENS = 4000  # caps reasoning + content (no separate reasoning max in DeepSeek API)
 llm = ChatOpenAI(
 	model=MODEL,

@@ -1,0 +1,11 @@
+%%{init: {"theme":"base", "themeVariables": {"primaryColor":"#FCE4EF","primaryBorderColor":"#D81B75","lineColor":"#A61E5A","primaryTextColor":"#3A0D2E","secondaryColor":"#FBD5E6","tertiaryColor":"#FFF0F6","fontFamily":"Arial","fontSize":"18px"}}}%%
+flowchart TD
+    A["User: 'tim phan toi uu hoa'<br/>(find the optimization)"] --> B[ls - list directory]
+    B --> C[Guess keywords:<br/>optimization, optimizer, NSGA2]
+    C --> D[grep - search for matches]
+    D --> E[read - 50 lines around match]
+    E --> F{Enough context?}
+    F -->|No| G[read - 100 more lines]
+    G --> F
+    F -->|Yes| H[Follow imports, find related files]
+    H --> I[Edit with full understanding]

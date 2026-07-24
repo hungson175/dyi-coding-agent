@@ -1,0 +1,11 @@
+%%{init: {"theme":"base", "themeVariables": {"primaryColor":"#FCE4EF","primaryBorderColor":"#D81B75","lineColor":"#A61E5A","primaryTextColor":"#3A0D2E","secondaryColor":"#FBD5E6","tertiaryColor":"#FFF0F6","fontFamily":"Arial","fontSize":"18px"}}}%%
+sequenceDiagram
+    participant LLM
+    participant TodoWrite
+    LLM->>TodoWrite: Create tasks [1..8]
+    LLM->>LLM: Work on tasks 1, 2, 3
+    LLM->>TodoWrite: Progress: 1,2,3 done. Next: 4
+    LLM->>LLM: Work on tasks 4, 5
+    LLM->>TodoWrite: Progress: 4,5 done. Next: 6
+    LLM->>LLM: Work on tasks 6, 7, 8
+    LLM->>TodoWrite: All done

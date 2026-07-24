@@ -20,8 +20,8 @@ def compute(a: int, b: int, operator: str) -> str:
 		return str(a / b)  # try "what is 5 / 0" live -- unhandled ZeroDivisionError crashes the whole loop
 	return f"Unknown operator: {operator}"
 
-# MODEL = "deepseek-v4-flash"
-MODEL = "deepseek-v4-pro"
+MODEL = "deepseek-v4-flash"
+# MODEL = "deepseek-v4-pro"
 THINKING = {"type": "disabled"}
 # THINKING = {"type": "enabled"}
 llm = ChatOpenAI(model=MODEL, base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": THINKING}).bind_tools([compute])

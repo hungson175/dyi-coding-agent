@@ -5,8 +5,8 @@ from langchain_core.messages import HumanMessage, SystemMessage
 
 load_dotenv(override=True)
 
-# MODEL = "deepseek-v4-flash"
-MODEL = "deepseek-v4-pro"
+MODEL = "deepseek-v4-flash"
+# MODEL = "deepseek-v4-pro"
 THINKING = {"type": "disabled"}
 # THINKING = {"type": "enabled"}
 llm = ChatOpenAI(model=MODEL, base_url="https://api.deepseek.com", api_key=os.getenv("DEEPSEEK_API_KEY"), extra_body={"thinking": THINKING})

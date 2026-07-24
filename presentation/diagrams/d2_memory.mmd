@@ -1,0 +1,7 @@
+%%{init: {"theme":"base", "themeVariables": {"primaryColor":"#FCE4EF","primaryBorderColor":"#D81B75","lineColor":"#A61E5A","primaryTextColor":"#3A0D2E","secondaryColor":"#FBD5E6","tertiaryColor":"#FFF0F6","fontFamily":"Arial","fontSize":"18px"}}}%%
+flowchart TB
+    A[User Message 1] --> B[LLM Response 1]
+    B --> C[User Message 2]
+    C --> D[LLM Response 2]
+    D --> E[...]
+    E --> F[Send ENTIRE history each call]

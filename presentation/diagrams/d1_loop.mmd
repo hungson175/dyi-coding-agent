@@ -1,0 +1,10 @@
+%%{init: {"theme":"base", "themeVariables": {"primaryColor":"#FCE4EF","primaryBorderColor":"#D81B75","lineColor":"#A61E5A","primaryTextColor":"#3A0D2E","secondaryColor":"#FBD5E6","tertiaryColor":"#FFF0F6","fontFamily":"Arial","fontSize":"18px"}}}%%
+flowchart LR
+    A[User Input] --> B[Build Context]
+    B --> C[Call LLM]
+    C --> D{Tool Call?}
+    D -->|Yes| E[Execute Tool]
+    E --> F[Append Result]
+    F --> C
+    D -->|No| G[Return Response]
+    G --> A
