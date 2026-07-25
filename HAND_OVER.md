@@ -24,8 +24,8 @@ Each script is standalone and self-contained (no shared prompt files -- easy to 
 | 2 | `steps/s02_interactive_chat.py` | A chat loop but with NO memory (intentional -- ask its name, then ask again, watch it forget) | no |
 | 3 | `steps/s03_messages_n_system_prompt.py` | `SystemMessage` + `HumanMessage` each turn (like `main.py`) -- still no memory | no |
 | 4 | `steps/s04_memory.py` | Memory = resending the entire message history every turn, nothing fancier | no |
-| 5 | `steps/s05_simple_tool.py` | One tool `compute(a, b, operator)` -- one-shot tool round (no agentic while) | no |
-| 5.1 | `steps/s05_simple_tools_1.py` | Same tool -- agentic `while` keeps calling until the model stops requesting tools | no |
+| 5 | `steps/s05_simple_tool.py` | One tool `compute(a, b, operator)` + agentic `while` until no more tool calls (one-shot is unsafe: dangling `tool_calls` → next-turn 400) | no |
+| 5.1 | `steps/s05_simple_tools_1.py` | Same tool/loop, inlined without `chat()` -- makes the agentic `while` the teaching focus | no |
 | 6 | `steps/s06_debug_simple_tool.py` | Same while-loop tool but `/` raises an uncaught `ZeroDivisionError` -- ask "what is 5 divided by 0" live, watch the whole loop crash, then fix it by catching the exception and returning it as a string so the model can see the error and self-correct | no |
 | 7 | `steps/s07_magic_function.py` | `magic(n)` tool -- proves the model only ever reacts to the tool's DESCRIPTION text, never its actual implementation | no |
 | 8 | `steps/s08_bash.py` | One tool: `bash` -- the agent can now touch the real filesystem/shell | no |

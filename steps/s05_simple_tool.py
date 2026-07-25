@@ -30,19 +30,18 @@ messages = [SystemMessage(content="You are a helpful assistant with access to a 
 
 def chat(user_input: str):
 	messages.append(HumanMessage(content=user_input))
-	response = llm.invoke(messages)
-	messages.append(response)
+	while True:
+		response = llm.invoke(messages)
+		messages.append(response)
 
-	if response.tool_calls:
+		if not response.tool_calls:
+			return response.content
+
 		for tc in response.tool_calls:
 			print(f"  [Tool: {tc['name']}] {json.dumps(tc['args'], ensure_ascii=False)}")
 			result = compute.invoke(tc["args"])
 			print(f"  [Result] {result}")
 			messages.append(ToolMessage(content=str(result), tool_call_id=tc["id"]))
-		response = llm.invoke(messages)
-		messages.append(response)
-
-	return response.content
 
 print("Type 'quit' to exit\n")
 

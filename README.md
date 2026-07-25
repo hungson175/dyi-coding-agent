@@ -8,8 +8,8 @@ Live-coding steps for the Friday IT-dept talk. Each script is standalone -- run 
 | 2 | `steps/s02_interactive_chat.py` | A loop -- but no memory yet |
 | 3 | `steps/s03_messages_n_system_prompt.py` | Messages list + system prompt (still no memory) |
 | 4 | `steps/s04_memory.py` | Memory = resending the whole message history every turn |
-| 5 | `steps/s05_simple_tool.py` | One tool, one-shot: invoke → tool → invoke |
-| 5.1 | `steps/s05_simple_tools_1.py` | Same tool, but agentic `while` until no more tool calls |
+| 5 | `steps/s05_simple_tool.py` | One tool `compute` + agentic `while` (must drain every `tool_calls` or next turn 400s) |
+| 5.1 | `steps/s05_simple_tools_1.py` | Same loop, inlined (no `chat()` helper) — makes the agentic `while` the focus |
 | 6 | `steps/s06_debug_simple_tool.py` | Live-debug: unhandled exception in a tool crashes the loop |
 | 7 | `steps/s07_magic_function.py` | The model only ever sees the tool's DESCRIPTION, never its code |
 | 8 | `steps/s08_bash.py` | One tool: `bash` -- the agent can now touch the real system |
